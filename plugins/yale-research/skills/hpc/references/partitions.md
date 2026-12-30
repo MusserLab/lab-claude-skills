@@ -1,11 +1,10 @@
 # Partition Quick-Reference
 
-Dated Yale profile: official documentation checked 2026-10-01. The `agent` entry separately
-retains the source's 2026-09-30 scheduler/QoS evidence; no new scheduler query ran for this package.
-Sources: [Bouchet](https://docs.ycrc.yale.edu/clusters/bouchet/),
+These are planning figures from the cluster pages checked December 14, 2026.
+Use the [Bouchet](https://docs.ycrc.yale.edu/clusters/bouchet/),
 [McCleary](https://docs.ycrc.yale.edu/clusters/mccleary/),
 [Misha](https://docs.ycrc.yale.edu/clusters/misha/) and
-[scavenge](https://docs.ycrc.yale.edu/clusters-at-yale/job-scheduling/scavenge/).
+[scavenge](https://docs.ycrc.yale.edu/clusters-at-yale/job-scheduling/scavenge/) pages to check current options.
 
 Per-user limits are aggregate across jobs in that partition. Submitted/running-job caps are
 additional limits; account/QoS/group limits can constrain a request further. A single-node request
@@ -29,28 +28,36 @@ current partition/account eligibility and billing status before submission.
 | `gpu_h100` | 2 days | 32 GPUs; 12 running jobs | H100 80 GB |
 | `gpu_h200` | 2 days | 16 GPUs; 6 running jobs | H200 141 GB |
 | `gpu_b200` | 2 days | 16 GPUs; 6 running jobs | B200 193 GB |
-| `gpu_devel` | 6 h | Check current CPU/memory/GPU and submitted-job caps | GPU development/debugging |
+| `gpu_devel` | 6 h | 12 CPUs, 256G, 2 GPUs, 1 submitted job | GPU development/debugging |
 | `bigmem` | 1 day | 128 CPUs, 8000G | Up to 4014 GiB/node |
 | `mpi` | 2 days | 48 nodes; 10 running jobs | Tightly coupled multi-node |
 | `scavenge` / `scavenge_gpu` | 1 day | Check selected partition/QoS | Preemptable idle resources |
 
-The older separate `day_AMD` entry is not asserted here: the current public `day` table includes
-Turin and Intel hardware. Absence from the web table does not establish absence from live Slurm.
+Slurm settings for `agent` and `devel` were checked on **November 12, 2026**.
+`agent` was UP with `MaxTime=7-00:00:00`, `DefaultTime=01:00:00` and partition
+QoS `part_agent`. That QoS reported `MaxTRESPJ=cpu=1,mem=8G`, `MaxJobsPU=2`
+and `DenyOnLimit`: the CPU/memory cap is **per job**, and two is the number of
+**running** jobs per user.
 
-The source's read-only Bouchet check on 2026-09-30 reported `agent` as `State=UP`,
-`MaxTime=7-00:00:00`, `DefaultTime=01:00:00` and partition QoS `part_agent`.
-`MaxTRESPJ=cpu=1,mem=8G` is a **per-job** cap; `MaxJobsPU=2` limits **running**, not submitted,
-jobs per user. `part_agent` had `DenyOnLimit`; allowed job QoS lacked `OverPartQOS`, so
-[Slurm's partition QoS rules](https://slurm.schedmd.com/qos.html#partition-qos) apply the partition
-limits first. Account/access restrictions can further constrain a request. Recheck before use:
+Bouchet `devel`'s `part_devel` QoS reported `MaxWall=06:00:00`,
+`MaxTRESPU=cpu=4,mem=60G` and `MaxSubmitPU=2`: CPU/memory are aggregate per
+user, with at most two submitted jobs. The queried `interactive` job QoS had
+`MaxJobsPU=4` and `DenyOnLimit`; none of the queried allowed job QoS had
+`OverPartQOS`. Under [Slurm's partition QoS rules](https://slurm.schedmd.com/qos.html#partition-qos),
+that job QoS does not override the stricter partition caps.
+
+Refresh those fields in an authorized cluster session with these read-only commands.
 
 ```bash
 scontrol show partition agent
-sacctmgr -P show qos where Name=part_agent,normal,nothrottle,interactive format=Name,Flags,MaxTRESPJ,MaxTRESPU,MaxJobsPU,MaxSubmitJobsPU
+scontrol show partition devel
+sacctmgr -P show qos where Name=part_agent,part_devel,normal,nothrottle,interactive format=Name,Flags,MaxWall,MaxTRESPJ,MaxTRESPU,MaxJobsPU,MaxSubmitJobsPU
 ```
 
-No over-limit submission was made to test enforcement; a successful smaller request alone would
-not establish these limits. This partition is not an exception to the documented IDE policy.
+The command examples inspect limits without an over-limit submission. The cluster
+page lists AMD and Intel nodes under `day`. Check the scheduler before relying on older
+partition names or a specific processor. The `agent` limit is per allocation, regardless
+of how many chats share it. It does not grant IDE eligibility.
 
 ## McCleary
 
@@ -60,13 +67,12 @@ not establish these limits. This partition is not an exception to the documented
 | `devel` | 6 h | 4 CPUs, 32G; 1 submitted job | Interactive |
 | `week` | 7 days | 192 CPUs, 2949G | Extended batch |
 | `long` | 28 days | 36 CPUs | Extended batch |
-| `gpu` | 2 days | 12 GPUs | A5000/A100/RTX 3090/RTX 5000; 16–80 GB |
-| `gpu_devel` | 6 h | Check current caps | GPU development/debugging |
-| `bigmem` | 1 day | Check current caps | Large-memory batch |
+| `gpu` | 2 days | 12 GPUs | A100 80 GB |
+| `gpu_devel` | 6 h | 10 CPUs, 2 GPUs, 2 submitted jobs | GPU development/debugging |
 | `scavenge` / `scavenge_gpu` | 1 day | Check selected partition/QoS | Preemptable |
-| `ycga` | Check current partition | Eligibility and current limits required | Eligible YCGA-related work; verify current access |
+| `ycga` | 3 days | Eligibility and current limits required | Eligible YCGA-related work; verify current access |
 
-Check the [decommission notice](https://docs.ycrc.yale.edu/clusters/grace-mccleary-decommission/) before new setup.
+Capacity has changed. Check the [decommission notice](https://docs.ycrc.yale.edu/clusters/grace-mccleary-decommission/) before new setup.
 
 ## Misha
 
@@ -77,7 +83,9 @@ Check the [decommission notice](https://docs.ycrc.yale.edu/clusters/grace-mcclea
 | `week` | 7 days | 128 CPUs, 1280G | Extended batch |
 | `gpu` | 2 days | 192 CPUs, 18 GPUs | H100/H200/A100/A40/L40S; 48–141 GB |
 | `gpu_devel` | 6 h | 4 CPUs, 32G, 1 GPU | A40 48 GB |
-| `bigmem` | 1 day | Check current caps | Large-memory batch |
+
+For large-memory work, check which partitions currently offer the needed memory
+and walltime together. A partition name on another cluster does not imply availability here.
 
 ## Verify before submission
 
@@ -85,7 +93,7 @@ Run these read-only queries in an already authorized cluster session, not on the
 
 ```bash
 sinfo -o '%P %l %c %m %G'
-scontrol show partition <selected-partition>
+scontrol show partition "${PARTITION:?Set PARTITION to the chosen name}"
 ```
 
 Inspect current account/QoS/group limits when a request is blocked; do not bypass them. Request

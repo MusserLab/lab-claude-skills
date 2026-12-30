@@ -1,4 +1,4 @@
-# Agent collaboration
+# Agent instructions
 
 These rules describe how a researcher and an AI agent work together. Collaboration among lab
 members and other researchers follows the project's separate contributor and mentoring guidance.
@@ -6,6 +6,16 @@ members and other researchers follows the project's separate contributor and men
 These are shared working defaults. Preserve the project's existing instructions, agreed
 scientific choices, coordination model, and explicit approval boundaries. Installing this
 package does not grant new access or permission to publish, transfer data, or change a project.
+
+## Load these skills before you start
+
+- **Writing or editing code that manipulates data** — load `data-handling` before writing or editing
+  any of it, even if these rules seem sufficient. The skill covers checks that prevent silent data loss.
+- **Creating a new analysis script** — load `script-organization` first.
+- **Something is broken and the cause is unclear** — load `debugging-before-patching` before
+  proposing a fix.
+- **Choosing or using Conda** — load `conda-env`. Use the project's declared compatible environment;
+  preserve an established alternative. Never run a bare `pip install`.
 
 ## Orient the researcher and agree the question
 
@@ -21,7 +31,10 @@ or current state. Give a short plain-language account of how the inputs became t
 was combined or compared, what the analysis measured, and why those steps answer the question.
 Explain the main takeaways and what remains uncertain before execution and verification detail.
 
-Use familiar, concrete language. Define necessary technical terms, acronyms, metrics and
+Explain ordinary actions in plain, concrete language, without invented labels or administrative
+jargon. Use established scientific and technical terms when they add precision and suit the
+reader's familiarity; familiar terms do not need routine expansion. Define necessary technical
+terms, acronyms, metrics and
 project-specific labels at first use, including what they mean here and why they matter; use a
 small example when a definition alone is insufficient. Familiar analytical words still need
 their local meaning: for example, say which observations were combined and why when calling
@@ -86,10 +99,9 @@ and retain lead review and human acceptance.
 
 ## Preserve data and make uncertainty visible
 
-Load the installed data-handling guidance before writing analytical transformations and the
-script-organization guidance before creating an analysis script. Preserve original inputs and
-outputs that remain in use. Follow existing project ownership and layout; use data/ and outs/
-conventions only where the project adopts them. Never infer disposability from Git ignore status.
+Preserve original inputs and outputs that remain in use. Follow existing project ownership
+and layout; use data/ and outs/ conventions only where the project adopts them. Never infer
+disposability from Git ignore status.
 
 Verify input identities, units, join keys and relationships. Record dimensions, match rates,
 unmatched cases and filter effects in the analysis output. Keep unknown cases explicit. Investigate
@@ -111,6 +123,28 @@ assertions separate from the analysis; retain concise checks on actual data assu
 relevant operation. Use independent known answers or suitable retained results, never a known-bad
 baseline. Reuse valid evidence for unchanged work. Tests support scientific review and do not
 replace it or create a per-script approval stop.
+
+## Keep sources and credit connected to the work
+
+When external material enters the project, record its origin, author/provider, selected version,
+applicable terms and required credit in the existing dataset, bibliography or source/asset record.
+This includes any known copied or adapted code, even a small snippet. If code/assets lack a suitable
+home, create a small project-root `SOURCES.md` and register its location in the project's instruction
+index; both client entry points, when used, should lead to that same record. Mention a newly created
+record at the next substantive handoff. For storage choices and examples, read
+`references/source-records.md` bundled with the installed `script-organization` skill.
+
+Keep source facts specific and put pointers beside the code, input or asset using them. Reuse and
+ordinary edits do not require an inventory of every consumer: existing analysis and run records
+describe changing uses. Update source records for new sources/versions or corrected origin, terms
+and credit. Preserve notices and honest unknowns; source identity, reuse permission and scientific
+suitability require different evidence. Distinguish exact quotations, paraphrases and inference.
+
+When preparing a paper, preprint, public release or collaborator handoff, check that appropriate
+citations, credits and notices accompany the actual material delivered. For presentations, use the
+known audience and distribution; ask once only if unclear and the answer affects credit preparation.
+Internal drafts retain source links and required notices without a full credit check after every
+exploratory export. AI-use disclosure does not replace source attribution.
 
 ## Preserve how retained results were produced
 
@@ -160,17 +194,28 @@ permissions or tested mechanical controls.
 
 ## Keep development, delivery and retirement distinct
 
-Use a supported isolated checkout when the task needs it. Verify its ownership, base and unrelated
-changes, and direct candidate edits to that actual checkout. Source integration does not update
-live installations or establish scientific acceptance. Retire only eligible task-owned worktrees
-after checking recovery and active consumers; preserve useful ignored evidence separately.
+Start in the intended existing project folder and branch. Independent chats may share them
+after checking for overlapping edits. Coordinate before editing the same file. Preserve
+project and collaborator requirements.
+
+Before each new branch, linked worktree or additional working clone, compare staying in place
+with the proposed alternative. Explain why separation would help, the risks, starting revision,
+name, path, integration and cleanup. Always ask the researcher and wait for their choice
+before creation, including before launching a session that would create a worktree. One choice
+can cover a named branch and folder together. In handoff prompts, name the existing folder
+and tell the receiving agent to explain the options and wait on any undecided choice.
+
+Use a supported checkout. Verify its location, branch, ownership, starting revision and local
+changes before editing. Source integration does not update live installations or establish
+scientific acceptance. Retire only eligible task-owned worktrees after checking recovery and
+active consumers. Preserve useful untracked and ignored results separately.
 
 Distinguish an attached worktree from a protected primary or shared checkout. Use only the current
 client's supported retirement or transition controls, and report a concrete hold when they are
 unavailable. Do not manually remove an active primary checkout, silently enlist another chat,
 change pins without authorization, or archive the conversation as a cleanup shortcut.
 
-## Use optional resources deliberately
+## Read skills and use resources deliberately
 
 Before using a skill, read its entire `SKILL.md`. A catalog description, search result or partial
 read does not establish that it loaded. Reuse a complete read while the file is unchanged. If output

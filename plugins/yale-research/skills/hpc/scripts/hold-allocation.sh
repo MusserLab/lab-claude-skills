@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# hold-node.sh JOBNAME [salloc options...]
+# hold-allocation.sh JOBNAME [salloc options...]
 #
 # Holds a persistent interactive allocation, meant to be run INSIDE a tmux session
-# on a login node (see references/positron-ssh-setup.md, Tier 2).
+# on a login node (see references/editor-ssh-setup.md, Tier 2).
 #
 # What it does, in order:
 #   1. Rejects a caller-supplied job name. The positional JOBNAME is the ONLY source
@@ -31,9 +31,9 @@
 #   Do not start the alias twice at the same moment.
 #
 # Example (the supported form -- devel, within the aggregate per-user caps):
-#   hold-node.sh positron-devel --nodes=1 --cpus-per-task=4 --mem=32G --partition=devel --time=06:00:00
+#   hold-allocation.sh bouchet-work --nodes=1 --cpus-per-task=CPUS --mem=MEMORY --partition=devel --time=06:00:00
 set -u
-job="${1:?usage: hold-node.sh JOBNAME [salloc options...]}"; shift
+job="${1:?usage: hold-allocation.sh JOBNAME [salloc options...]}"; shift
 
 # Reject any caller-supplied job name BEFORE the lookup or the submission, in every
 # spelling salloc accepts: -J NAME, -JNAME, --job-name NAME, --job-name=NAME.
@@ -70,8 +70,8 @@ if [ "$count" -gt 0 ]; then
   exit 0
 fi
 
-# Only this branch starts salloc. `exec` makes salloc the tmux window's root process,
-# so a disconnect leaves it alive (reattach -> no re-queue) while a real end (walltime
-# / exit / scancel) closes the window and a later alias run cleanly re-allocates.
+# Only this branch starts salloc. `exec` makes salloc the tmux window's root process.
+# On revocation, --kill-command=HUP ends the held command so the window can close;
+# interactive shells can ignore TERM. A disconnect alone leaves the allocation alive.
 echo "[$job] no active allocation -- requesting one now..."
-exec salloc --job-name="$job" "$@"
+exec salloc --job-name="$job" "$@" --kill-command=HUP

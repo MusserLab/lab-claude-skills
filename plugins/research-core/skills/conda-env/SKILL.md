@@ -5,6 +5,10 @@ description: Conda environment activation for Python commands. Use when running 
 
 # Conda Environment Management
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Use the project's existing compatible declared runtime. Apply this skill's Conda commands when
 the project selects Conda or the chosen tool requires it; preserve an established alternative
 runtime rather than replacing it because a task uses Python.
@@ -26,6 +30,16 @@ source "$(conda info --base)/etc/profile.d/conda.sh" && conda activate ENV_NAME 
 If `conda` is not discoverable, run the setup command documented by the project or selected site
 profile first. An HPC profile may load an environment module, but the profile must name the module;
 do not invent a scheduler, module, installation path, or environment name.
+
+## Installed environment and project files
+
+The installed Conda environment is a directory on each host. Named environments are often under
+the Conda installation's `envs/` directory, but configuration or an explicitly chosen path can put
+them elsewhere. Use the existing `conda env list` command below to identify the actual directory.
+
+The project's `environment.yml` describes package requirements; it does not contain installed
+software. `CLAUDE.md` or `AGENTS.md` should name the chosen environment and point to the specification,
+without duplicating its package list. See [Conda's environment guide](https://github.com/conda/conda/blob/main/docs/source/user-guide/tasks/manage-environments.rst).
 
 ## Before Running Commands
 
@@ -97,9 +111,9 @@ conda config --add channels conda-forge
 
 ## Environment Export
 
-`environment.yml` is hand-curated and portable. Use `--from-history` for the conda
-packages — it records only explicitly installed packages, not platform-specific transitive
-deps:
+`environment.yml` is maintained by hand for use across machines. For Conda packages,
+`--from-history` records only packages installed explicitly; it leaves out supporting packages
+installed automatically:
 
 ```bash
 source "$(conda info --base)/etc/profile.d/conda.sh" && conda env export -n ENV_NAME --from-history

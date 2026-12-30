@@ -10,9 +10,31 @@ description: >
 
 # Data Handling
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 This skill is about **what you tell the user** while working with their data. It is not a guide to
 writing R or Python. File layout, script numbering and output conventions belong to the
 `script-organization` skill.
+
+## Establish input origin and suitability
+
+Before dependent analysis, use the registered input record to establish who supplied the data,
+the exact deposit/release or supplied file identity, its citation, required acknowledgments and
+applicable terms. Check biological/sample scope, processing stage, units and identifier namespace
+against the scientific question; a familiar filename, matching dimensions or checksum alone
+cannot establish suitability. Record consequential selections/substitutions in the existing
+scientific authority. Link derived subsets or conversions to that input and their producer
+instead of repeating source metadata in every output.
+
+Keep acquisition facts in the existing manifest/intake record; use the
+[source-record guidance](../script-organization/references/source-records.md) when a suitable home
+is missing. Investigate missing identity or conflicting records and pause dependent work when
+the uncertainty could change validity or interpretation. Source identity, permission to use the
+data and scientific suitability are separate questions. Mention new records and resolved
+consequential corrections at the next substantive review; routine registration is not a new
+per-import interruption.
 
 ## Report as you go
 
@@ -79,7 +101,7 @@ Two different obligations with very different costs. Do not collapse them.
 - What lands in the catch-all / `else` branch of any conditional logic
 - Assumptions about data structure that aren't documented anywhere
 
-**Investigate, then stop and ask** — only when continuing would cross the attention threshold:
+**Investigate, then stop and ask** — only when one of the following problems remains:
 
 - The correction is not straightforward or its scientific consequences are uncertain
 - Resolving it requires a scientific or analytical choice that is not already settled
@@ -93,7 +115,7 @@ problem gets masked.
 
 ## Bring the user the choices that change the answer
 
-The shared Research Core agent collaboration instructions keep consequential scientific choices
+The shared Research Core agent instructions keep consequential scientific choices
 with the researcher and routine implementation with the agent. This section is the working list.
 
 Before writing the analysis, identify which of these choices remain unresolved. If a project plan

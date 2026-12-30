@@ -21,7 +21,7 @@ The [README](../README.md) is the single user guide. Earlier usage links are ret
 <a id="switch-an-existing-codex-marketplace"></a>
 
 - [Setup](../README.md#get-started), including [manual installation](../README.md#manual-installation).
-- [Optional agent collaboration instructions](../README.md#agent-collaboration-instructions).
+- [Optional agent instructions](../README.md#agent-instructions).
 
 <a id="add-packages-later"></a>
 <a id="transition-from-lab-skills"></a>

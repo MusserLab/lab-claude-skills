@@ -13,6 +13,10 @@ description: >
 
 # Deep Research Report Processor
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Processes structured reports generated using `deep-research-genelist` or a compatible project prompt. Cleans known platform artifacts, renders PDF/HTML, and copies validated metadata into summary tables. These operations preserve the report's scientific claims; they do not validate or accept them. This package supports only the three ordinary schemas below. An unsupported report type stops before writes; use its owning project procedure rather than reclassifying it as an ordinary report.
 
 ---

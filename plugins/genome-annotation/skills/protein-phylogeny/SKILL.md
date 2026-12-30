@@ -12,6 +12,10 @@ description: >
 
 # Protein Phylogeny Inference
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Pipeline for building protein phylogenies across deep evolutionary distances. Designed for
 single domains, whole single-domain proteins, and multi-domain proteins, from ~10 to
 several thousand sequences, spanning sponges to all eukaryotes.

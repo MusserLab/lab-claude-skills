@@ -14,6 +14,10 @@ description: >
 
 # Yale Lux Collections (luxmcp)
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 How to get **correct, auditable** answers out of Yale **Lux** via the `lux` MCP server, and how to
 avoid its silent landmines. Lux is a knowledge graph, not a specimen database — treating it like a
 relational table produces confidently wrong answers. This is a **living reference**: record verified

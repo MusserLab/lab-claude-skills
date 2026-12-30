@@ -5,6 +5,67 @@ Entries are dated and identify the released package versions.
 
 ---
 
+## Research Plugins 0.2.5
+
+For Claude Code and Codex. [Update separately in each client and on each machine](README.md#updates).
+Research Core **0.2.5** is required for Yale Research **0.1.4**. Genome Annotation **0.1.3**
+and Single-cell Research **0.1.2** keep their minimum Core version of **0.1.0**.
+
+**Updating from an earlier release?** When updating packages separately, update Core first.
+If Core remains below 0.2.5 or its update fails, leave Yale unchanged. After an update or
+recovery, [finish in a fresh chat](README.md#finish-in-a-fresh-chat) even if the old chat
+reported no changes. Check versions and enabled states, then use the installed manager to
+review copied skills and any instructions you previously adopted.
+
+- Ask any of the **35 skills** what it does, what you need and what it produces. The 34 new
+  help pages and the existing manager help explain the task without starting it.
+- After installing Core, use **Plugin Management** (`research-plugin-management`, formerly
+  `research-core-setup`) to add or update packages, review copies of skills, migrate from
+  Lab Skills or remove packages. Setup asks whether you want to adopt Core's guidance.
+  The agent previews the exact edit separately and preserves customizations, disabled
+  packages and intentional version pins.
+- The renamed **agent instructions** keep the `RESEARCH-CORE` markers. They ask the agent to
+  use plain language and load the relevant data handling, script organization, debugging and
+  Conda guidance. Core also explains where environments live, how to restore R packages
+  and when to record an intentional change in the lockfile.
+- Core's optional instructions and Git guidance start in your existing project folder and
+  branch. The agent checks for overlapping edits and asks before creating a branch, linked
+  worktree or extra working clone. Handoff prompts keep that choice with you.
+- Six Core skills and two supporting references explain how to record origin, version, reuse
+  terms and credit for data, code, text and assets. Use existing records first, with
+  `SOURCES.md` as a fallback. Check that required notices reach the people receiving the work.
+- [Security Setup](README.md#security-setup) can explain your options without inspecting
+  anything. Choose which settings to review. Check project editing, each folder block and
+  Auto separately in the current chat. Tests and changes each need permission. During a
+  migration, keep old protections active until you verify their replacements.
+- [Pipeline Diagram](plugins/research-core/skills/pipeline-diagram/SKILL.md) uses the
+  installed renderer and a fresh output folder. The example preserves existing specifications
+  and makes room for input labels, the legend and the last detail card.
+- Each package includes its [license](LICENSE) and a [suggested citation](CITATION.md).
+  Third-party notices stay with their material. Citation is voluntary.
+- The Yale [HPC guide](plugins/yale-research/skills/hpc/references/agent-workflows.md)
+  helps you choose between occasional remote jobs and regular work on a cluster. Its
+  [practice exercise](plugins/yale-research/skills/hpc/references/setup-validation.md)
+  checks the host and project, a small edit, tests and how to reconnect.
+  A tiny job is optional when capacity allows. Keep working connections and helper pairs.
+  Native Windows remote setup remains provisional. Browser Remote Desktop was tested from a Mac.
+- Choose storage, account and interface per project. The [connection guides](plugins/yale-research/skills/hpc/references/help.md)
+  cover browser work, SSH, allocated terminals and modules, editors and Desktop apps.
+  Everyday job help follows your existing project structure, with or without Git.
+  Check quota problems before cleanup. Snakemake is optional. The [helper migration guide](plugins/yale-research/skills/hpc/references/connection-helpers.md)
+  explains the new names and how to keep existing connections working.
+- On Bouchet, the updated allocation helper lets a holding shell close on cancellation or
+  expiry. An [optional reconnect helper](plugins/yale-research/skills/hpc/references/editor-ssh-setup.md#optional-bouchet-reconnect-across-login-nodes)
+  can return to the original terminal from either login node. Review and update any copied
+  helpers and aliases separately.
+- [Globus transfer](plugins/yale-research/skills/globus-transfer/SKILL.md#sign-in-from-the-terminal)
+  keeps sign-in codes in the terminal and explains how to map folders and verify the
+  selected files across stores. It distinguishes directing a transfer from a laptop
+  from sending or receiving files on it. Every write still requires explicit approval.
+
+The scientific workflows retain their existing scope. Lab Skills **1.12.1** remains frozen.
+See the [client checks and limits](docs/research-plugin-compatibility.md#combined-release-checks).
+
 ## Research Core 0.2.4
 
 - Researcher-facing folders and ZIPs put the primary deliverables and a short README at the top

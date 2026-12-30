@@ -10,6 +10,10 @@ description: >
 
 # Audit Scientific Code in Context
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 An audit prepares evidence for scientific discussion. It does not accept a method, result, phase,
 or manuscript claim. Calibrate depth to the consequences, uncertainty, anomalies, novelty, and
 existing project gates.
@@ -38,7 +42,7 @@ real output even if no later script reads it.
 If the user asks about one bounded script, keep the scope bounded unless evidence shows that a
 connected producer/helper can change the answer. Explain any necessary expansion and its benefit.
 
-## Choose assurance from consequence
+## Choose review depth and checks
 
 Decide which combination of static inspection, small diagnostics, fixtures, execution,
 equivalence comparison, domain research, and independent review can distinguish the plausible

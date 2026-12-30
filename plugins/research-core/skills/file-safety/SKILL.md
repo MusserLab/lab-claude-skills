@@ -5,6 +5,10 @@ description: File modification rules to prevent overwriting important files. Use
 
 # File Modification Rules (CRITICAL)
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 ## General Rules (All Projects)
 
 ### Never Overwrite These Files
@@ -37,7 +41,7 @@ If modifications are needed:
    scope; ask when the correction requires an unresolved scientific choice or changes reviewed results
 2. **Handle in downstream scripts** — do the transformation as part of the consuming script's workflow
 
-**Do NOT** create intermediate "fixer" scripts that modify upstream outputs after the fact — this breaks the reproducibility chain between scripts and their outputs.
+Changing another script's output in place means that rerunning the original script will not reproduce the modified file.
 
 ### When Uncertain
 

@@ -15,6 +15,8 @@ include. You do not need to belong to the lab or use Yale's computing systems.
 [Everyday use](#everyday-use) | [Add packages later](#add-packages-later) |
 [Updates](#updates) | [Security](#security-setup) | [Recovery and removal](#recovery-and-removal)
 
+[Credit and citation](CITATION.md) · [License](LICENSE) · [Release notes](CHANGELOG.md)
+
 ## What the plugins add
 
 A **skill** is a set of instructions for a recurring task. It can include examples, templates,
@@ -25,7 +27,7 @@ You usually work in ordinary language: "Help me plan this analysis," "Explain th
 "Review this workflow for mistakes." The agent can select a relevant installed skill, and you
 can ask it to use one explicitly. You do not need to memorize commands.
 
-Research Core also offers **agent collaboration instructions**: guidance for how the agent works
+Research Core also offers **agent instructions**: guidance for how the agent works
 with you, including when to discuss scientific choices, how to preserve existing work, and how
 to explain uncertainty and review results. Setup lets you inspect and adopt those instructions
 without replacing your personal guidance.
@@ -64,65 +66,73 @@ cluster. Neither procedure accepts results or publishes a repository for you.
 
 ## Get started
 
-### 1. Choose your client
+Start with **Research Core**, the common research toolkit. During setup, you can also choose
+**Single-cell Research**, **Genome Annotation**, and **Yale Research**.
 
-Open Claude Code or Codex and sign in with your own account.
-
-| You use... | Start here |
-|---|---|
-| **Codex Desktop** | Open a local project or a small setup folder and paste the prompt below. |
-| **Claude Code** in a terminal, editor, or Desktop's Code tab | Paste the same prompt into your Claude Code session. |
-| **Codex CLI** | Paste the same prompt into your Codex session. |
-
-These instructions cover Claude Code and Codex. Claude Desktop's Chat and Cowork modes use
-different plugin routes. Use the client you already have; Desktop setup does not require a
-separate CLI installation. Official guidance:
-[Claude Code](https://code.claude.com/docs/en/setup),
-[Codex Desktop](https://learn.chatgpt.com/docs/app), and
-[Codex CLI](https://learn.chatgpt.com/docs/codex/cli).
-
-### 2. Set up your research plugins
-
-Paste this into your chosen agent:
+Open Claude Code or Codex and paste this prompt:
 
 ```text
-Help me set up Research Plugins from
+Help me install Research Plugins from
 https://github.com/MusserLab/lab-claude-skills.
 
-Read the README and verify the published release. Explain the available
-packages and help me choose which to install. If I already use Lab Skills,
-help me switch safely, preserving my customizations.
+Read the README and help me install Research Core. Explain the optional
+packages and ask which I want to add.
 
-Show me the proposed changes before applying them. Then help me set up
-the agent collaboration instructions and check that everything works.
+Once Core is installed, use its Plugin Management skill. If it isn't
+available yet, stop and help me reload the client and resume in a fresh chat.
+
+Explain what Core's instructions would change across my projects. Ask if
+I want them in my user-level CLAUDE.md or AGENTS.md. If I do, show me the
+exact edit, including any new file, and wait for my approval.
+
+Show proposed changes first and preserve my existing instructions and
+customizations. If I currently use or previously used the Lab Skills plugin,
+help me switch safely.
 ```
 
-Use the same starting prompt on macOS and Windows. The agent checks your system and follows the
-appropriate steps. If a step cannot be completed, it should explain what remains.
-
-Setup walks you through package selection, any transition from Lab Skills, a review of security
-settings, and the agent collaboration instructions. It shows proposed changes and keeps a way
-to restore your previous setup. Your personal instructions and project files are preserved.
+Installing Research Core makes the **Plugin Management** skill (`research-plugin-management`)
+available. It helps you add packages, check what is installed, update your plugins,
+and review changes to the agent instructions. For example, you can ask: **"Update my Research
+Plugins."** The same skill manages Core and whichever optional packages you installed.
 
 <a id="moving-from-lab-skills"></a>
 
 **Already using Lab Skills?** Lab Skills 1.12.1 is permanently frozen and will receive no further
-updates. Existing installations and releases remain available. Setup helps you switch, preserving
-customizations and checking replacement skills and security protections before disabling
-overlapping old copies.
+updates. Existing installations and releases remain available. Setup compares the packages
+first and asks separately before reading your settings. Keep your customizations. If you skip
+a required check or a replacement cannot be verified, leave the affected component active.
+Keep Lab Skills enabled while a protection still depends on it.
 
-### Agent collaboration instructions
+<a id="agent-collaboration-instructions"></a>
+
+### Agent instructions
 
 You can choose whether to adopt these instructions. They go in a clearly marked `RESEARCH-CORE`
 section of your active user instruction file: `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex.
 Setup resolves your actual configured file and shows a separate diff before changing it.
+The usual user-level paths are `~/.claude/CLAUDE.md` for Claude Code and `~/.codex/AGENTS.md`
+for Codex; configured homes can change them. If the file is absent, setup proposes creating it.
+The complete shared instruction text goes inside the marked section, rather than only a link
+to another document. This is separate from a project's own instruction file.
 Personal guidance outside the section is preserved. These instructions guide how the agent
 works with you; your project's methods and personal preferences stay in place.
+
+The instructions explicitly require the agent to load data-handling guidance before writing
+data-manipulating code, script-organization guidance before creating an analysis script,
+debugging guidance before proposing a fix when the cause is unclear, and Conda guidance when
+choosing or using Conda. Essential rules also remain readable directly in the instruction block;
+the reminders do not guarantee that an agent will follow every instruction.
 
 The instructions require explanations that work when you return after a gap: what question was
 asked, which inputs were used, how the result was obtained, what it tells us and what is uncertain.
 Necessary terms are explained where they appear. For example, "pooled cells" should identify which
 cells were combined and why. A glossary alone does not make a report understandable.
+
+The instructions also keep source origins and credit connected to the work. Use existing data,
+bibliography and source records; a small project-root `SOURCES.md` is a fallback for code or assets
+without a suitable record. Keep source pointers and required notices with borrowed material, and
+check that citations and credits reach the recipient when preparing work to share. Recording a
+source does not establish reuse permission or scientific suitability.
 
 ### On Windows
 
@@ -133,11 +143,13 @@ Native Windows setup uses a reviewed edit of the marked instruction section: sho
 change, keep a backup, preserve the file's encoding and surrounding text, and verify the result.
 This step does not require installing Python. An unavailable safe edit or check remains an unfinished step.
 
-### 3. Check it in a fresh chat
+<a id="3-check-it-in-a-fresh-chat"></a>
+
+### Check it in a fresh chat
 
 Start a new chat and ask:
 
-> Check that my selected Research Plugins and any agent collaboration instructions I adopted
+> Check that my selected Research Plugins and any agent instructions I adopted
 > are active, and that old overlapping Lab Skills copies are inactive. Do not change anything.
 
 Then try a small task, such as asking the agent to explain an existing script without editing it.
@@ -158,7 +170,15 @@ laptop does not install anything on a cluster, and updating Codex does not updat
 | Prepare a cell-type marker report | "Prepare a cell-type marker report: make a research prompt I can run in ChatGPT Pro or Claude Max." | Single-cell: `deep-research-genelist`. |
 | Process completed marker reports | "Process these cell-type research reports into readable reports and summary tables." | Single-cell: `deep-research-reports`. |
 | Make a protein phylogeny | "Make a protein phylogeny from these sequences." | Genome Annotation: `protein-phylogeny`; `tree-formatting` for display. |
+| Set up Yale HPC | "For this project, help me choose how to work on Bouchet. Keep my working connections, walk me through setup and test it with disposable files." | Yale Research [HPC guide](plugins/yale-research/skills/hpc/references/project-setup.md#first-visit). Native Windows remote setup is provisional. |
+| Return to a project | "Which connection did we use for this project? Check my last job and help me reopen the same folder and chat." | [Coming back](plugins/yale-research/skills/hpc/references/project-setup.md#coming-back). |
+| Reconnect to a Bouchet session | "I got a different login node. Check whether my original job is still running before requesting another one." | [Optional reconnect helper](plugins/yale-research/skills/hpc/references/editor-ssh-setup.md#optional-bouchet-reconnect-across-login-nodes). |
+| Plan a Globus transfer | "Show me where each folder would go and how we would verify every file. Wait before transferring anything." | [Globus transfer](plugins/yale-research/skills/globus-transfer/SKILL.md#match-folders-across-storage-systems). |
 | Finish a session | "Wrap up this work and record what changed and what remains." | Core: `done`. |
+
+Every selected skill includes brief help explaining its purpose, needed inputs, outputs and limits,
+with an example request. Ask **"What does this skill do, and how would I use it?"** or name the skill.
+An explanation request does not start its workflow; ask separately to perform the task.
 
 For cell-type marker research, the agent prepares a prompt from your dataset or marker results.
 You run that prompt in your chosen research session, then bring the report back for processing
@@ -181,19 +201,25 @@ again.
 
 ## Updates
 
+See the [release notes](CHANGELOG.md) for the changes in each package. Yale Research 0.1.4
+requires Research Core 0.2.5 or later for Plugin Management. When updating packages separately,
+update Core first. If Core is pinned below 0.2.5 or its update fails, leave Yale at its current
+version. Keep disabled packages disabled. The manager needs Core enabled in the client you use.
+Genome Annotation 0.1.3 and Single-cell Research 0.1.2 require Core 0.1.0 or later.
+
 ### Check what is new
 
 > Check what is new in Research Plugins. Compare the published release with my installed
-> versions and agent collaboration instructions, and summarize changes without changing anything.
+> versions and agent instructions, and summarize changes without changing anything.
 
 This checks the published release as well as your installed versions; a cached catalog alone
 does not show whether you are current.
 
 ### Update your plugins
 
-> Update all Research Plugins I have installed from MusserLab/lab-claude-skills
-> and check for overlapping personal/project skills and changes to the agent collaboration instructions.
-> Preserve my customizations and show me what will change first.
+> Update my installed Research Plugins from MusserLab/lab-claude-skills. Show changes first.
+> Preserve customizations, disabled packages and pins. Check Core's version before updating Yale
+> separately. After the packages change, give me a prompt to finish in a fresh chat.
 
 This covers every installed Research Plugins package from **this repository**. It also checks any
 retained Lab Skills installation affected by the marketplace update. It preserves your
@@ -207,52 +233,69 @@ A guided update checks three things:
   separately before they joined a plugin. The agent compares instructions and resources, preserves
   customizations, and shows any proposed backup and reversible deactivation for your approval.
   Unresolved differences or unavailable checks stay explicitly unfinished.
-- **Adopted agent collaboration instructions:** changes are shown separately before updating the
+- **Adopted agent instructions:** changes are shown separately before updating the
   marked section of your user instructions.
 
-The `research-core-setup` skill is the shared entry point for setup, help, adding packages,
+The Plugin Management skill (`research-plugin-management`) is the shared entry point for setup, help, adding packages,
 checking what is new, overlap checks, and updates. Routine updates preserve personal instructions,
 do not repeat the full legacy migration, and do not adopt instructions you previously declined.
 
-Plugin-manager commands and automatic refresh alone do not perform the overlap review. If you
-already updated using older setup instructions, start a fresh chat and ask:
+### Finish in a fresh chat
 
-> Check my Research Plugins for overlapping personal or project skills, including copies I
-> installed separately. Preserve customizations and show proposed changes first.
+After an update or recovery, restart or reload the client if prompted. **Start a fresh chat**
+even if the old chat reported no changes.
+Core's manager and bundled instructions have new names in 0.2.5. An old chat may still be
+comparing the previous files. This step also applies after automatic updates.
+
+> Check my installed Research Plugins, versions, pins and enabled states. Use the manager from
+> the installed version of Core to compare copied skills and preview any changes to instructions
+> I previously adopted. Preserve my customizations and wait for approval before editing anything.
+
+For package status, use the plugin list or check only the relevant plugin settings locally.
+Keep full settings files out of chat. If the installed manager is unavailable, pause here.
+
+**Used an early preview with the same version number?** Compare the installed files with
+the release inventory before adopting instructions. In one Claude Code test the version
+looked right but the files came from an older preview. Pause if they differ. A separately
+approved reinstall of the affected package fixed the test copy. Preserve local choices,
+check disabled packages again and verify the files. Leave the cache itself alone.
 
 If a package operation or verification fails, the agent reports what changed, what stayed
 unchanged, and what is unknown. It stops before instruction changes until the package state
 is resolved with you; it does not silently restore or replace anything.
 
 Automatic package updates depend on your client and settings. Even when plugin files update
-automatically, adopted agent collaboration instructions still need a separate check.
-
-For the explanation and dashboard improvements, confirm all three outcomes above. The dashboard
-procedure and its resources update with Core; general collaboration instructions require the
-separate marked-block update. A customized dashboard skill copied into your own folders receives
-neither update automatically. Have the agent compare the complete folder and propose how to keep
-your additions before changing it. Then start a fresh chat and ask for a short explanation of
-existing work: check that it names the inputs, explains the method and states the main takeaway
-and uncertainty. A package version alone does not prove which copy the chat used.
+automatically, adopted agent instructions still need a separate check.
 
 ## Security setup
 
-Research Core includes **`security-setup`** to help review protections for private folders,
-credentials, original research data, and results you need to keep. Setup starts with your
-client's native permissions and sandbox, preserves existing protections, and proposes targeted
-changes for your approval.
+Start with [Security Setup help](plugins/research-core/skills/security-setup/references/help.md).
+You can ask for an explanation without starting a check.
 
-Ask:
+> What can this chat read or change in my project? Explain my options before inspecting anything.
 
-> Help me protect the private folders I identify, credentials, original research data,
-> and retained results without opening private folders or credential contents.
-> Preserve existing protections, show proposed changes, and test them with harmless test files.
+Choose whether to check user settings, this project, both or neither. A local helper filters
+settings before reporting them. Folder paths may appear in the chat. Saved commands stay
+private. Checking settings does not open your documents.
 
-Installing the plugin does not automatically block private folders or install security hooks.
-Coverage depends on the app and tools being used. The agent should explain those limits,
-check the relevant operations with harmless test files, and distinguish tested protections
-from anything it could not verify. When moving from Lab Skills, verify replacement coverage
-before deactivating old protections.
+Check three things separately in the chat doing the work. Can you edit this project?
+Are the particular folders you want to protect blocked? Is **Auto** on? Auto can approve
+some requests without asking you. A saved rule may be missing from the current chat's
+report. Treat its effect as unconfirmed. Leave a matching setup alone.
+
+Testing with dummy files needs separate consent. Review and approve any change and how to
+undo it. Installing a plugin leaves your settings in place. Test results apply only to the
+tools and actions tried. Windows and WSL guidance includes an optional local check.
+See the [client guidance](plugins/research-core/skills/security-setup/references/client-controls.md)
+and [what was tested](docs/research-plugin-compatibility.md#combined-release-checks).
+
+## Credit and citation
+
+Jacob Musser and the Musser Lab, Yale University, developed Research Plugins. The
+[MIT license](LICENSE) covers eligible original work in the maintained packages and
+their public infrastructure. Frozen Lab Skills 1.12.1 is excluded. Preserve third-party
+notices, including the [Dunn Lab notice](plugins/research-core/skills/analysis-distillation/references/DUNN_LAB_LICENSE.md).
+[Citation is welcome and voluntary](CITATION.md). Each package includes its own version.
 
 ## Recovery and removal
 
@@ -264,19 +307,24 @@ Ask:
 > Show the affected packages, source, instruction changes, and way back before changing anything.
 
 Recovery can affect several packages sharing a marketplace. Keep personal instructions,
-package choices, and intentional pins. Codex reinstallation can re-enable disabled packages,
-so their previous states must be recorded and restored through supported configuration.
-Preview recovery of adopted agent collaboration instructions separately. Use a verified
-retained tag or commit; do not edit installed caches or move an existing tag.
+package choices and intentional pins. **Reinstalling can re-enable disabled packages in both
+Claude Code and Codex.** Record which packages were disabled before switching. Restore those
+choices through the client's plugin controls or supported configuration and verify them
+before using the recovered packages.
+Use a verified retained tag or commit. Leave installed caches and existing tags alone.
+[Finish in a fresh chat](#finish-in-a-fresh-chat) with the restored manager
+(`research-core-setup` in 0.2.4). Review any instruction change separately.
+The first backup may predate later personal edits. Compare the marked section and preserve
+your current instructions outside it. Never restore the whole backup over your current file.
 
 ### Remove a package
 
 Ask:
 
 > Help me remove the Research Plugins I choose. Show the package changes and any separate
-> removal of adopted agent collaboration instructions before applying them.
+> removal of adopted agent instructions before applying them.
 
-If you want the adopted `RESEARCH-CORE` section removed, do that while Core's setup skill is
+If you want the adopted `RESEARCH-CORE` section removed, do that while Plugin Management is
 still available, preserving all surrounding personal instructions. Uninstalling the plugin
 does not remove that section, and removing the section does not uninstall the plugin.
 Keep the marketplace while another installed package uses it.
@@ -337,7 +385,8 @@ Install a chosen optional package with another `plugin add` or `plugin install` 
 replacing `research-core` with `single-cell-research`, `genome-annotation`, or `yale-research`.
 Core and each selected optional package must be installed explicitly.
 
-Then ask **"Set up Research Core, preserving my existing instructions."**
+Once Plugin Management is available, ask **"Set up Research Core. Explain the optional agent
+instructions and ask whether I want them. Show any edits for approval first."**
 A different installation scope or client version needs its matching supported route;
 check native help when syntax differs. Desktop uses its supported repository marketplace
 route, which the agent should establish in your actual client.
@@ -360,8 +409,10 @@ codex plugin marketplace upgrade musser-lab
 codex plugin list
 ```
 
-For **Claude Code CLI**, user scope, refresh the catalog and update every installed selected
-package explicitly:
+Check the resulting versions. If Core and Yale are incompatible, stop setup and resolve the
+mismatch before continuing. Keep existing pins and disabled choices.
+
+For **Claude Code CLI**, user scope, refresh the catalog and update Core first.
 
 ```bash
 claude plugin marketplace update musser-lab
@@ -369,12 +420,13 @@ claude plugin update research-core@musser-lab --scope user
 claude plugin list
 ```
 
-Repeat Claude's `plugin update` for each installed optional package.
+Verify Core reached **0.2.5 or later** before updating Yale to **0.1.4**. If Core is pinned
+below that version, its update fails or you cannot verify its version, leave Yale unchanged.
+Repeat Claude's `plugin update` for each installed optional package whose requirements are met.
+Run `claude plugin list` again to check the results.
 
-Afterward, ask **"Check whether my adopted agent collaboration instructions and any separately
-copied skills need updating. Preserve my customizations and show proposed changes first."**
-Package commands do not update that section of your user file or your copied skills. Start a
-fresh chat after changes.
+For either client, [finish in a fresh chat](#finish-in-a-fresh-chat). Package commands leave
+your adopted instructions and separately copied skills unchanged.
 
 </details>
 
@@ -396,6 +448,6 @@ claude plugin uninstall research-core@musser-lab --scope user
 ```
 
 Replace `research-core` with another selected package when removing it. These commands remove
-packages only; they do not remove adopted agent collaboration instructions.
+packages only; they do not remove adopted agent instructions.
 
 </details>

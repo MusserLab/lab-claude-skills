@@ -8,9 +8,13 @@ description: >
 
 # Plan Consequential Work
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Planning is a discussion and evidence process, not a document template. Understand the user's
 purpose and reasoning well enough that routine execution can proceed autonomously, then leave the
-smallest durable record a fresh lead needs.
+smallest record of decisions and context someone resuming the project will need.
 
 ## Route by current authority
 

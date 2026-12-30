@@ -10,6 +10,10 @@ description: >-
 
 # Globus transfer
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Copy an exact, approved file selection between collections and establish what
 arrived. The owning project or domain skill defines the intended file universe
 and where durable custody evidence belongs. This skill creates no wrapper,
@@ -26,26 +30,59 @@ but silently skips links inside a recursive tree; inspect links and explicitly
 select any linked content the intended universe requires.
 
 Use the saved CLI session for read-only `globus ls`, `globus stat`, and task
-checks within the selected scope. On Bouchet, load the pinned Globus module in
+checks within the selected scope. On Bouchet, verify the available Globus module and load it in
 the **same Bash invocation** as each direct command. If Yale reauthentication,
 MFA, or collection consent is required, the researcher completes it in their terminal;
 never request a code or token in chat. An unchanged write approval survives an
 authentication refresh.
 
-### Cluster, NAS and Mac collection selection
+### Sign in from the terminal
+
+Give the researcher the command requested by the CLI, preserving the exact scopes,
+identities, domains and policy options. For a manual sign-in, use `--no-local-server`
+where supported by [login](https://docs.globus.org/cli/reference/login/),
+[session update](https://docs.globus.org/cli/reference/session_update/) or
+[session consent](https://docs.globus.org/cli/reference/session_consent/). The
+researcher runs the command in a terminal, opens the printed link in a browser
+and completes any required authentication. Paste the returned authorization code
+only into the waiting terminal. Keep sign-in links, codes and tokens out of chat
+and project records. Retry the named read-only check. Signing in grants no new
+approval to transfer files.
+
+### Match folders across storage systems
+
+Record each collection and root, including any aliases, and the exact source-to-destination mapping
+before transfer. Keep the spelling, case and nesting of paths under each project root.
+If layouts differ, resolve the mapping with the researcher. Similar names alone do
+not establish equivalence. Never silently rename, flatten, move or overwrite files.
+
+Each store can hold a different approved subset. Preserve the relative paths inside
+any archive and record where each selected path can be restored. Save the mapping
+with the transfer checks in the existing project record. Verify every selected file
+at the destination. Matching folder names or a completed archive job alone cannot
+establish a complete backup or authorize clearing a source.
+
+### Choose the collections
 
 Discover the collection by its current name using `globus endpoint search`, then verify its
 identity, authorized access and exact path with scoped read-only listings. For Bouchet, use the
-current HA collection rather than assuming an older collection is still supported. Confirm NAS
-share/project mapping and the researcher's Mac collection instead of choosing another person's
-guest collection. Do not derive a destination by replacing a source cluster's filesystem prefix.
-The public lab roots in `hpc` are configurable defaults, not proof of collection access.
+current HA collection rather than assuming an older collection is still supported. Confirm the
+group's approved paths and any personal collection with its owner. A lab may use another
+service or have no archive. Do not infer a destination by swapping filesystem prefixes.
 
-Use a controller with an existing authorized CLI session; transfers run between collections and
-do not require installing the CLI on every cluster. Load the host's compatible Globus CLI in the
-same invocation as each command. If a Mac route is disconnected, the researcher opens their
-existing Globus Connect Personal application. Missing consent, MFA or a disconnected collection
-is a user-action boundary, not permission to copy tokens or bypass authentication.
+### Where the files travel
+
+Use the authorized Globus CLI session where you are working. For example, you can
+start and check a transfer between two remote collections from a laptop. The files
+travel directly between those collections. You do not need the CLI on each cluster.
+Load any required module in the same shell invocation as the command.
+
+When the laptop sends or receives files, check its collection separately. Keep
+[Globus Connect Personal](https://docs.globus.org/globus-connect-personal/) running,
+keep any external volume mounted and verify access to the exact folder through
+Globus. Receiving files also requires write access and approval for that transfer.
+Leave sign-in, MFA and consent to the researcher. Never switch machines or tools
+to bypass authentication, approval or a write restriction.
 
 For scratch-first production, `hpc` carries dated storage/purge guidance and quota checks. The
 owning project chooses validated batches and reusable intermediates to retain. Persistent Palmer
@@ -117,9 +154,9 @@ Do not use size or mtime sync to restart a failed transfer.
 
 Use a literal reviewed batch selection only when one directory transfer does
 not express the intended scope. For file batch entries, put `--no-recursive`
-on applicable lines, not at the top-level `--batch` command. Do not preserve
-timestamps when the lab Synology NAS is the destination: that path has rejected
-timestamp writes after transferring file content.
+on applicable lines, not at the top-level `--batch` command. Check whether the destination
+supports timestamp preservation before requesting it. A metadata error after
+copying content still requires investigation before retrying.
 
 ## Verify and report
 

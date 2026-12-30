@@ -10,6 +10,10 @@ description: >
 
 # Tree Formatting & Visualization
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Conventions for rendering phylogenetic trees using **ggtree** (R/Bioconductor)
 or **iTOL** (Interactive Tree of Life, web-based).
 

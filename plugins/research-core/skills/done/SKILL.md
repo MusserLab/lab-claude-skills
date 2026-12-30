@@ -11,8 +11,13 @@ description: >
 
 # Finish the Work and Leave a Truthful Handoff
 
-`done` is a final reconciliation, not a project-wide maintenance event. Finish the intended work,
-preserve scientific meaning and unrelated state, then account for what actually happened.
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
+Finish the agreed work, preserve scientific meaning and unrelated state, and report what actually
+happened. Keep closeout within this session or assigned worker task; do not turn it into project-wide
+maintenance.
 
 ## 1. Interpret the whole message
 

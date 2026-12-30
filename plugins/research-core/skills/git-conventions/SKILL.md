@@ -5,6 +5,23 @@ description: Git commit practices and conventions. Use when committing changes, 
 
 # Git Practices
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
+Use the intended existing project folder and branch for routine work. Check for overlapping
+edits before sharing a folder with another chat. Coordinate edits to the same file and
+preserve project and collaborator requirements.
+
+Before each new branch, linked worktree or additional working clone, compare staying in place
+with the proposed alternative. Explain the reason, risks, starting revision, name, path,
+integration and cleanup. Always ask the researcher and wait for their choice before creation.
+If a session would create a worktree, get that choice before launching it. One decision can
+cover a named branch and folder together. In handoff prompts, name the
+existing folder and require the receiving agent to explain and wait on any open choice.
+Verify the approved location and branch before editing. Preserve active work and useful
+untracked and ignored results.
+
 ## Before Starting Work
 
 ```bash
@@ -81,7 +98,7 @@ conflicts, check every required check, integrate, and verify the default-branch 
 repository's reviewer and exception policy; this skill grants no owner/admin exception. Never
 edit branch protection to make a merge possible.
 
-A changed reviewed head or failed check pauses integration. Investigate and repair within agreed
+If the reviewed commit changes or a check fails, pause integration. Investigate and repair within agreed
 scope, then review the updated diff and rerun affected checks before proceeding. A changed target
 requires confirmation that it is still the authorized destination. Bring substantive holds,
 semantic conflicts, changes to others' work, public/deployment boundaries and history rewriting

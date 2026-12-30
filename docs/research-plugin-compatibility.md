@@ -1,11 +1,115 @@
 # Research Plugin Compatibility and Evidence
 
-> **Release and evidence: October 12, 2026.** Research Core 0.2.2, Genome Annotation 0.1.2 and
-> Yale Research 0.1.2 are released for Claude Code and Codex. Single-cell Research remains 0.1.1.
+The [README](../README.md) explains installation, updates and recovery. See the
+[release notes](../CHANGELOG.md) for the changes in each package.
 
-The [README](../README.md) is the user guide. This record distinguishes content checks,
-client operations, ordinary use, and scientific acceptance. An untested route is not an
-unsupported platform; evidence for one client, version, or host does not establish another.
+## Combined release checks
+
+On December 30, 2026, **Claude Code 2.1.358** and **Codex CLI 0.149.0** upgraded
+all four packages in separate disposable homes on macOS 27.3. Each client matched all
+105 files in the published 0.2.4 release before the update and all 164 files in the
+[new inventory](../release/first-release.json) afterward, including licenses and citations.
+
+| Package | Version | Minimum Core | Skills with help | Files per client |
+|---|---|---|---:|---:|
+| Research Core | 0.2.5 | Included | 25 | 78 |
+| Genome Annotation | 0.1.3 | 0.1.0 | 5 | 36 |
+| Single-cell Research | 0.1.2 | 0.1.0 | 2 | 14 |
+| Yale Research | 0.1.4 | 0.2.5 | 3 | 36 |
+
+Yale setup calls the renamed Plugin Management skill. Update Core with Yale. Both
+marketplace catalogs and the frozen Lab Skills payload are unchanged. Claude's strict
+marketplace and four plugin manifest checks passed. Its separate directory submission
+checks warn about missing icons. The distribution uses the GitHub marketplace.
+
+### Upgrade and recovery
+
+The rehearsal used each client's native commands against a local Git marketplace.
+Codex upgraded the marketplace. Claude Code refreshed its catalog, then updated
+the packages individually. We checked Core 0.2.5 before updating Yale. The minimum
+version is a procedural check. The manifests do not enforce it automatically.
+
+Both upgrades kept Single-cell Research disabled and left the complete test settings
+and user instruction files unchanged. Fresh CLI checks listed all 25 Core skills,
+including `research-plugin-management` in place of `research-core-setup`. Claude Code
+requested a restart. The installed helpers previewed changes to the adopted section.
+Applying those edits to separate synthetic copies preserved surrounding text, including
+later edits, and kept the first backup.
+
+**Earlier preview with the same version.** In a separate trial both profiles had already
+installed an earlier Core 0.2.5 preview and returned to 0.2.4. Both fetched the new
+marketplace. Codex matched the new files. Claude Code reported the new revision but
+kept three earlier files in its installed copy, including the optional instructions.
+Removing and reinstalling Core through Claude Code restored all 78 matching files.
+A version number alone cannot distinguish two builds of the same preview.
+
+We switched both test installations back to the retained 0.2.4 tag. **Reinstalling
+re-enabled Single-cell Research in both clients.** We restored its disabled state
+and ran the update commands again. Both clients stayed on the tag and matched all
+105 original files. The old manager was visible again. Only the selected Git ref
+changed in the test settings after restoration. User instructions stayed intact.
+See [recovery](../README.md#return-to-a-retained-release).
+
+These are CLI results for a local Git source. They do not establish a GitHub network
+update, Desktop behavior, or how a model in an existing chat handles a rename.
+
+### Other checks
+
+All 76 focused checks passed. These covered package selection, setup, instruction
+edits and recovery, working folder choices, settings filtering, source credit and Yale
+examples. The public Pipeline Diagram example produced overview and detail views in PNG, PDF and SVG.
+Repeating the documented steps preserved the existing specification and six figures.
+A missing renderer stopped setup. The renderer itself can overwrite a reused prefix.
+
+All 35 skills include help. Installation checks do not establish which skill a model
+will choose, whether an editor has loaded it or how it will respond. A prior model
+trial could not run with the selected account. No student installation was required.
+
+### What the security checks establish
+
+[Security Setup](../plugins/research-core/skills/security-setup/SKILL.md) distinguishes
+saved settings, access reported in the current chat and a test of a specific operation.
+Installing Core does not configure a sandbox or install hooks. The read-only settings
+helper was tested on synthetic files, including invalid input and sensitive values.
+
+In earlier Mac trials with disposable files, Claude Code's file tools and sandboxed
+shell and Codex's native sandbox kept a protected folder closed while another folder
+changed from writable to read-only and back. The initial Claude trial checked settings
+before asking. The revised opening waited for permission on the repeat. The Codex
+sandbox trial used a controller without a model. A separate Mac test with a selected
+permission profile produced all nine expected outcomes on dummy files.
+
+In a later Codex Desktop check on Mac (build 49173), both chats opened manually with
+New Chat reported project editing, the expected outside-folder blocks and Auto.
+All three chats created through the Desktop tool reported read-only access, no visible
+outside-folder blocks and Auto. Missing blocks were unconfirmed. Check editing,
+the specific blocks and Auto independently in the chat doing the work.
+
+These trials did not test real private folders. They establish no general guarantee
+for other tools, terminals, connected services, remote hosts, Windows or WSL.
+Windows and WSL have guidance and an optional local test. A declined prompt,
+an unattempted action or a model refusal cannot establish enforcement.
+
+### Yale connections and transfers
+
+The local batch example worked without Git and failed when the analysis script was
+missing. Both the source and packaged array examples rejected blank and missing
+samples. Earlier Mac SSH configuration checks showed forwarding off. Helper-copy
+tests preserved existing targets. Local helper tests used simulated scheduler and
+connection responses. Earlier Bouchet trials observed cross-login reattachment and
+the holding shell closing after cancellation and expiry. Simultaneous first starts
+can still race. Review any copied helpers and aliases separately.
+
+The disposable coding exercise first failed two intended tests, then passed all
+three with the fix and returned `rows=3 doubled_total=24`. See the
+[interface trials](../plugins/yale-research/skills/hpc/references/setup-validation.md#what-was-tested)
+for results and limits. A VS Code Claude extension trial recovered an earlier chat on
+a different compute node. Neither Desktop app was verified across a node change.
+Browser Remote Desktop worked from a Mac. Windows passed the local exercise.
+Native Windows remote login, editing and job submission remain unverified.
+
+The combined checks did not submit jobs or make new cluster connections. Globus
+checks covered instructions and command options. No live sign-in or transfer ran.
 
 ## Core 0.2.4 deliverable guidance
 

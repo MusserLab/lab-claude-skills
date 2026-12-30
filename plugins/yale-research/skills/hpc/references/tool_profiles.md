@@ -12,8 +12,7 @@ Use dedicated skills when separately installed: `eggnog-mapper`, `prost-annotati
 They are not bundled dependencies of Yale Research. Otherwise use the tool's versioned primary
 documentation and the project workflow. A version/database/input mismatch requires a new
 applicability judgment, not copying a number from either source. Follow
-[resource learning](resource-learning.md) to keep useful observations in the existing private
-project record; do not edit installed package files with job evidence.
+[resource learning](resource-learning.md) to summarize evidence in chat or an existing project record. Keep job evidence out of package files.
 
 | Tool | CPUs | Memory | Time | Partition | GPU | Notes |
 |------|------|--------|------|-----------|-----|-------|
@@ -32,7 +31,7 @@ project record; do not edit installed package files with job evidence.
 | **HMMER hmmscan (6-frame)** | 4 | 8G | 2.5h | day | — | Small-profile-set estimate; account for six-frame peptide expansion and poor thread scaling. |
 | **barrnap (rRNA scan)** | 4 | 8G | 30m | day | — | Verify installed version, supported kingdoms and invocation; environment names or a newer version do not establish compatibility. |
 | **eggNOG-mapper** | Consult tool guidance | — | — | — | — | Budget by mapper version, database, input and parameters, including Pfam mode; use the versioned workflow when available. |
-| **Genome assembly** | 32 | 200G | 2 days | week/bigmem | — | Rough estimate only; assembler, genome and coverage dominate |
+| **Genome assembly** | 32 | 200G | 2 days | week | — | Rough estimate. Check coverage, assembler and current limits. A two-day job exceeds Bouchet `bigmem`. |
 
 ## Applicability and observation limits
 
@@ -48,5 +47,5 @@ formula. For barrnap, verify required nuclear/mitochondrial coverage and support
 values with `barrnap --help` and primary documentation.
 
 Use [resource learning](resource-learning.md) to inspect comparable completed work and update the
-specific next request with its reason in the existing project record. Preserve approved tool
+specific next request with its reason in chat or an existing record. Preserve approved tool
 versions and scientific parameters; resource guidance does not authorize changing them.

@@ -88,6 +88,13 @@ validation system merely to demonstrate these checks.
 
 Before a requested public release, review the included files and any outgoing history for private
 material and resolve code/data/artwork redistribution, attribution, final naming and visibility.
+At the agreed paper/preprint preparation or collaborator code/report handoff, check the actual
+repository or download for source-entry pointers, scholarly citations, required upstream notices
+and asset credits. They must accompany the shared material; private authoring notes alone are
+insufficient. Reuse the established records and still-valid checks of unchanged material; see
+[Source records](../../script-organization/references/source-records.md#prepare-material-for-sharing).
+Keep the project's own license distinct from third-party terms. Investigate unknown origin or
+terms before affected reuse/distribution; citation does not establish permission.
 Preview approval does not settle those choices. Publish only within the approved scope, verify the
 actual remote/version and visibility, and report the link and any remaining execution or review
 limits. Do not create a release, DOI deposit or extra repository unless it serves the requested task.

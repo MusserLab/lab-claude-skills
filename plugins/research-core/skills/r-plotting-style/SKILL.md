@@ -5,13 +5,17 @@ description: R ggplot2 plotting conventions and theme. Use when creating, modify
 
 # R Plotting Conventions
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 ## Default Theme
 
 Preserve the project's reviewed typography, colors and layout. Select any installed or
 private lab style only when the project or researcher explicitly chooses it. When no style is
 specified, use the neutral built-in `theme_classic()` starting point below; the example is not a
-mandate to restyle accepted figures. Use `figure-export` for PNG preliminary and PNG/PDF/SVG
-phase-final output, with explicit dimensions.
+mandate to restyle accepted figures. Use `figure-export` to save preliminary plots as PNG and
+figures kept for a phase's final review as PNG, PDF and SVG, with explicit dimensions.
 
 ```r
 # Example starting theme; adapt to the project's reviewed style

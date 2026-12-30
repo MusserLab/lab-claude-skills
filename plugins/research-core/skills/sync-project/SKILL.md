@@ -8,8 +8,12 @@ description: >
 
 # Sync Project
 
-Arrival-side synchronization for projects worked on across multiple machines. Reconcile Git
-and the project's declared environments before starting dependent work.
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
+Use this when resuming a project on another machine. Reconcile Git and the project's declared
+environments before starting work that depends on them.
 
 **This skill is arrival-only.** Use the project's closeout procedure to preserve, commit, push,
 or export departure-side state.

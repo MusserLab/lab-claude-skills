@@ -13,6 +13,10 @@ description: >
 
 # Gene / Protein ID Lookup
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Resolve accessions to gene symbols across biological databases. Add new databases
 as we encounter them.
 
@@ -302,7 +306,7 @@ XP_032238380.2	LOC5512993
 Optional extra columns: `database`, `species`, `gene_id`, source/version evidence.
 Do not drop accessions whose gene field is blank or unavailable. A map with only an
 `accession` column is allowed by the tree templates, but supplies no gene names.
-Duplicate accession keys stop the consumer for correction; repeated gene symbols do
+The tree templates stop if an accession appears more than once; repeated gene symbols do
 not merge tree tips or sequences.
 
 The tree-formatting templates load this file automatically:

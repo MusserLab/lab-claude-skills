@@ -10,6 +10,10 @@ description: >
 
 # Consolidate Session-Owned Scientific Code
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Clean up only the files and workflows in the agreed scope. The goal is to leave retained work
 discoverable and runnable without tidying away useful exploration, provenance, or outputs.
 
@@ -29,7 +33,7 @@ candidate, determine:
 - what a move, merge, rename, or deletion would break;
 - whether its exact producing state is preserved elsewhere.
 
-## Choose the smallest disposition
+## Decide what to do with each file
 
 Use the project's actual conventions; do not impose numbered scripts, QMD, lifecycle headers, or a
 fixed `scripts/`/`outs/` correspondence on projects that do not use them.

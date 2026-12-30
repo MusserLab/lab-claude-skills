@@ -8,14 +8,25 @@ description: >
 
 # Figure Export for Inkscape Editing
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Best practices for saving R figures as PDF, PNG, and SVG so they are high quality and editable in Inkscape.
 
 ## Formats follow the review stage
 
-Preliminary/exploratory plots may use PNG alone. The figure-producing run retained for phase-final
-review must export PNG, PDF and SVG at explicit dimensions, before any separate publication-code
-decision. Preserve project-reviewed styling; do not restyle accepted figures to match an example.
+Preliminary or exploratory plots may use PNG alone. For the run kept for the phase's final review,
+export each figure as PNG, PDF and SVG at explicit dimensions. This requirement applies before any
+separate decision about publication code. Preserve project-reviewed styling; do not restyle accepted figures to match an example.
 For each retained figure, inspect the actual exports and discuss what it shows and any anomaly.
+
+When preparing a paper/preprint, public release, presentation or collaborator figure handoff,
+check that citations, asset credits and required notices survive in the actual shared figure,
+caption or genuinely accompanying credit record. Reuse known sources and the agreed audience;
+private source notes alone are insufficient. Preserve links/notices while drafting and insert
+known credits as you go; this is not a full credit audit on every exploratory export. See
+[Source records](../script-organization/references/source-records.md#prepare-material-for-sharing).
 
 ```r
 # PDF — use cairo_pdf to embed fonts properly (handles Arial, Helvetica, etc.)

@@ -10,11 +10,15 @@ description: >
 
 # Scientific analysis review dashboard
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Help a researcher follow what an analysis did, what it produced and why its analytical choices
 matter, then inspect the actual files and code independently. Write for a beginning
 bioinformatician: explain biological terms, measurements and units; avoid software jargon that
-adds no understanding. A dashboard is a derived review aid, not a new project plan, status
-ledger, provenance authority or acceptance record.
+adds no understanding. The dashboard presents existing evidence for review. It does not replace project plans, task
+tracking, records of how outputs were produced, or acceptance records.
 
 Assume the reader is returning after a gap and has not read the chat. Give each independently
 opened page enough context to understand its question, inputs/comparison, main result and limits.

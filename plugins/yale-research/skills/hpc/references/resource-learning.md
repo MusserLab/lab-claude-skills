@@ -7,7 +7,7 @@ a session, query other people's jobs, install monitoring services or modify runn
 
 ## Start with the job and its workload
 
-Use job IDs already associated with the current project/run. Read the producing command, tool and
+Use job IDs already associated with the current project/run. Use available evidence about the command, tool and
 version, input identities and relevant scale/complexity, meaningful parameters, requested CPUs,
 memory, walltime, GPUs and hardware. Reuse existing run records; do not invent missing metadata.
 An input file's byte size alone rarely establishes comparability. For example, transcript
@@ -18,8 +18,7 @@ or the available `seff`/`sacct` summary. Keep relevant job and step rows (`.batc
 application steps and array elements); do not use `sacct -X` to measure utilization because it
 excludes step statistics. `MaxRSS` is the maximum for an individual task in a step, not the total
 across MPI ranks or concurrent workers, and does not measure GPU VRAM. Use the command available
-on that host; do not SSH elsewhere or acquire new access merely because this step is present. Keep the exact command and evidence
-location with the existing run record. Record peak resident memory, elapsed time, CPU utilization
+on that host; do not SSH elsewhere or acquire new access merely because this step is present. Cite the log or job ID if known. Record peak resident memory, elapsed time, CPU utilization
 and GPU memory/utilization when actually reported. Distinguish total/per-task/per-node/per-CPU
 memory and units; a field's absence is unknown, not zero. For arrays or multi-step jobs, retain the
 individual task/step context and variation rather than treating one maximum or average as every
@@ -44,52 +43,15 @@ sample's requirement. Do not equate GPU memory with host RAM.
   scientific decision process. Large aggregate resource increases retain their existing discussion
   boundary. Efficiency is not permission to weaken the analysis.
 
-## Preserve useful observations outside the installed plugin
+## Share the useful result
 
-Check available accounting at result review, wrap-up and before the next comparable submission,
-using the known job IDs in the project's existing submission/provenance record. Keep useful
-measurements/context and the **specific next request with its reason** in that existing record,
-under its normal privacy and source-control rules. Revise the current recommendation instead of
-adding per-run resource files, full accounting reports or repeated unchanged decisions. Preserve
-the old evidence without rewriting what earlier jobs actually did. Do not launch collector jobs.
+Explain what the job used and suggest a **specific next request with its reason** when
+the evidence is comparable. For example, a small pilot can guide the next similar test
+but may say little about the whole dataset. If useful, refer to the existing log, job ID
+or project notes. Otherwise summarize in chat. A future chat may need the job ID again.
+Use a pre-existing resource record only when the user already has one for this purpose.
+Do not set one up, add per-run resource files or rewrite instructions during this workflow.
 
-Pending/running jobs or unavailable accounting need only a brief resumption cue; do not wait or
-poll solely to finish resource bookkeeping or infer success. Normal authorized monitoring and
-result completion remain allowed. Before reuse, reconcile the recommendation with completion
-evidence, or explicitly justify a fallback to applicable tool guidance/an estimate when metrics
-remain unavailable.
-
-For reuse across projects, use the user's existing declared private resource-profile record. If
-none exists, setup may offer one small Markdown table in user-owned storage outside the plugin
-cache (for example `~/.local/share/research-plugins/hpc-resource-profiles.md` on macOS/Linux/WSL).
-Confirm its absolute path during setup and record that pointer in the user's existing instructions;
-respect platform conventions and do not assume native Windows uses a Unix path. Creating the
-record is part of the reviewed setup, not an implicit write to a stranger's project or shared lab
-file. Thereafter update the user's own record within the agreed resource-learning scope. When it
-is unavailable or read-only, preserve the observation in the project and report the unresolved
-profile update; do not create a competing hidden copy.
-
-A compact row is enough: tool/version and workload; input scale/complexity and hardware; observed
-usage and completion status; recommended request and rationale; dated project/run evidence link.
-Keep project identifiers, raw job reports and private locations out of public feedback. Avoid
-adding a row for every repeated job when the recommendation and evidence range have not changed.
-No database, duplicated manifest, independent scheduler or global project scan is required.
-
-Before a future comparable job, consult these profiles alongside the bundled uncalibrated
-estimates and the tool's version-specific guidance.
-Project-specific evidence takes precedence when relevant; contradictory observations remain
-visible and need investigation. Different hosts may expose different records: use what is
-actually available and do not silently synchronize home directories or credentials.
-
-## Improve the maintained defaults deliberately
-
-Installed plugin files are release artifacts, not the student's learning store. Do not rewrite
-SKILL.md or the bundled profile table after a job. A maintainer can promote useful, appropriately
-sanitized observations into the authoring source and release them through the normal `sync-plugin`
-review. A student's cross-project profile can improve their next request immediately without
-waiting for a shared release. Updating a plugin must preserve user/project observations.
-
-At the next substantive review, summarize what was learned and any changed resource request, with
-its evidence and uncertainty. If no useful new evidence exists, say so briefly or skip the update.
-Pending jobs retain their IDs and the normal project resumption cue; there is no claim that a
-closed session continues to monitor them.
+Keep installed plugin files unchanged. Do not copy measurements between projects or
+send private job details to public feedback. If a job is pending or accounting is
+unavailable, say what to check next. Never imply a closed session is monitoring it.

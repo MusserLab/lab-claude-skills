@@ -14,7 +14,7 @@ The [README](../README.md) is the single user guide. This page keeps earlier ins
 <a id="preserve-your-current-setup-and-adopt-the-instructions"></a>
 <a id="manual-instruction-adoption"></a>
 
-- [Agent collaboration instructions](../README.md#agent-collaboration-instructions).
+- [Agent instructions](../README.md#agent-instructions).
 - [Windows setup](../README.md#on-windows).
 - [Already using Lab Skills?](../README.md#moving-from-lab-skills).
 

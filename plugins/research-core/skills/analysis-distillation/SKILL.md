@@ -11,9 +11,13 @@ description: >
 
 # Distill a Scientific Analysis
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Turn the selected analysis into a workflow a researcher can understand, run, inspect, and
 troubleshoot without an agent. Preserve the scientific implementation and evidence that support
-the deliverable while reducing the maintained reader path.
+the deliverable while simplifying the code a researcher needs to read and run.
 
 Distillation begins after the relevant scientific question and selected results are sufficiently
 settled. If a proposed change would choose a new normalization, threshold, exclusion, model,
@@ -107,6 +111,15 @@ inputs, resolved settings, seed, environment, completion checks, and outputs. Th
 verifies that the relevant producers, helpers and configuration match that revision at execution
 and completion; recording HEAD alone is insufficient. Automate capture only when repeated
 execution makes that worthwhile.
+
+Producing-state records do not establish where borrowed work originated. Preserve source-entry
+pointers, scholarly citations, required notices and adaptation context for copied or adapted
+code, text and assets through renaming, refactoring, helper extraction and packaging. Use the
+existing records and [source-record guidance](../script-organization/references/source-records.md).
+Keep a helper's pointer with the code; the source entry need not track every changing consumer.
+Preserve unknowns honestly, investigate affected reuse or distribution before proceeding, and
+keep citation, permission and scientific suitability distinct. A local commit cannot reconstruct
+missing attribution.
 
 Do not make every producer query Git, hash its own source, or write a private provenance schema.
 Record input checksums or immutable versions once at acquisition or registration rather than at

@@ -10,6 +10,10 @@ description: >
 
 # Script Organization and Reproducibility
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Conventions for script numbering, input/output tracking, directory structure, and build
 provenance. Data flow between scripts should be clear from directory structure and path references;
 no additional manifest or pipeline tool is required merely to describe it.
@@ -267,15 +271,26 @@ external data from other scripts' outputs:
 modules = pd.read_csv(PROJECT_ROOT / "outs/phosphoproteomics/02_module_lists/modules.tsv", sep="\t")
 
 # --- Inputs (external data) ---
+# Source/version/citation and selection rationale: registered data record, entry for this file.
 gene_names = pd.read_csv(PROJECT_ROOT / "data/gene_naming/organism_gene_names.tsv", sep="\t")
 ```
 
 R is the same shape, using `here()`. Reading the top of any script then shows exactly what it
-depends on and which upstream script produced each file. No separate DAG documentation needed.
+depends on and which upstream script produced each file. No separate document is required to describe these dependencies.
 
 ---
 
 ## Provenance
+
+### Source origins and credit
+
+A producing commit identifies local code; it does not supply its upstream authorship or an input's
+citation. When introducing external data or copying/adapting external code, including a snippet,
+use [Source records](references/source-records.md) to retain origin, author, version, terms and
+required credit in the appropriate existing project record. Add a short pointer beside the input
+or borrowed function and preserve it through renaming, helper extraction and reuse. Track small
+records and applicable notices with the associated change. Source entries identify the borrowed
+material; they do not require a current inventory of every consumer.
 
 ### Retained producing state
 
@@ -406,6 +421,12 @@ Helpers stay project-local. A helper in a home directory makes scripts unrunnabl
 collaborator who clones the repo, and the producing commit cannot cover it. When the
 same function is genuinely needed across projects, copy it and accept the duplication, or graduate
 it into an installable package.
+
+When copying a helper between projects, carry its upstream source entry and required notices,
+and record the immediate source project/revision as well. Keep the source-pointer comment with
+the helper when it moves; routine reuse or renaming does not require updating a source register.
+A private path alone will not serve a public recipient: include the appropriate credit and
+notices with shared code as described in [Source records](references/source-records.md).
 
 ---
 

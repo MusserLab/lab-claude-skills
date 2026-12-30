@@ -1,18 +1,18 @@
 {
   "name": "research-core",
-  "version": "0.2.4",
-  "description": "Agent collaboration, research integrity, reproducibility and setup.",
+  "version": "0.2.5",
+  "description": "Agent instructions, research integrity, reproducibility and setup.",
   "author": {
     "name": "Musser Lab"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Research Core",
-    "shortDescription": "Agent collaboration, research integrity, reproducibility and setup.",
+    "shortDescription": "Agent instructions, research integrity, reproducibility and setup.",
     "developerName": "Musser Lab",
     "category": "Productivity",
     "capabilities": [],
-    "longDescription": "Agent collaboration, research integrity, reproducibility and setup.",
+    "longDescription": "Agent instructions, research integrity, reproducibility and setup.",
     "defaultPrompt": [
       "Help me set up Research Core."
     ]

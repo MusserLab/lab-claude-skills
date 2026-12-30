@@ -5,13 +5,17 @@ description: Systematic debugging and error diagnosis. Use when debugging errors
 
 # Debugging Before Patching
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 When something doesn't work or the user reports an error, **diagnose first — never jump straight to writing fixes**.
 
 ## The Process
 
 1. **Diagnose first** — Write diagnostic scripts, print intermediate values, trace data flow. Understand WHY it fails before writing any fix.
 2. **Share findings** — Tell the user what you found and what the root cause is.
-3. **Propose, don't patch** — Continue bounded investigation while the diagnosis is uncertain;
+3. **Resolve uncertainty before patching** — Continue bounded investigation while the diagnosis is uncertain;
    do not patch an unexplained failure. Describe the fix and check before implementing when
    resolving uncertainty needs information or judgment only the user can supply, reasonable
    alternatives differ materially for results, scope or relied-on behavior, or the fix would

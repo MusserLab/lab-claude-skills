@@ -5,6 +5,10 @@ description: Run HMMER profile-HMM searches (hmmscan / hmmsearch / phmmer / hmmb
 
 # HMMER profile-HMM searches
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Run HMMER 3 to detect members of a protein family in a proteome or
 transcriptome via profile HMMs (Pfam or custom). HMMER outperforms BLAST for
 distant homologs (~20–40% identity) because the profile encodes
@@ -181,7 +185,7 @@ an existing combined HMM database/index; reuse it or select a fresh set/filename
 
 ### Phase 3 — Aggregate (local Quarto)
 
-Each cluster task writes a parsed TSV (`<sample>.parsed.tsv`) — schema: `sample, marker, seq_id, frame, evalue, score, bias, orf_id`. The aggregator script lives **project-side**, not in the skill, because the join logic (sample metadata, FL counts, species labels, expression) is project-specific.
+Each cluster task writes a parsed TSV (`<sample>.parsed.tsv`) — schema: `sample, marker, seq_id, frame, evalue, score, bias, orf_id`. No aggregation script is bundled with this skill; joins to sample metadata, FL counts, species labels or expression need to be written for the project.
 
 Typical structure:
 - Read all `<sample>.parsed.tsv` into one long DataFrame.

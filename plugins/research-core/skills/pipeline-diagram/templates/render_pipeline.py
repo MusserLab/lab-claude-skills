@@ -63,7 +63,12 @@ def overview(spec, out_prefix):
 
     fig_width, fig_height = 14, max(7, 1.35*n+2)
     fig,ax=plt.subplots(figsize=(fig_width, fig_height))
-    ax.set_xlim(0,13); ax.set_ylim(min(BOT, (min(oy+iy+[BOT]))-0.6), TOP+1.4); ax.set_aspect('auto'); ax.axis('off')
+    # Leave room below the last input, even when the input labels extend
+    # past the final step. The example's model input otherwise hides in the key.
+    legend_top = min(iy) - 0.5 if iy else BOT
+    ax.set_xlim(0,13)
+    ax.set_ylim(min(min(oy+[BOT])-0.8, legend_top-2.0), TOP+1.4)
+    ax.axis('off')
     ax.plot([BBX]*n, sy, color=T['line'], lw=3.2, zorder=1, solid_capstyle='round')
 
     def curve(p1,p2,rad,lw=2.2):
@@ -118,7 +123,7 @@ def detail(spec, out_prefix):
     n=len(steps); PITCH=2.2; H=1.95
     fig_width, fig_height = 13, PITCH*n+1
     fig,ax=plt.subplots(figsize=(fig_width, fig_height)); ax.axis('off')
-    ax.set_xlim(0,13); ax.set_ylim(-0.2, PITCH*n+0.5)
+    ax.set_xlim(0,13); ax.set_ylim(-0.25, PITCH*n+0.5)
     for i,s in enumerate(steps):
         y=PITCH*n-0.5-i*PITCH
         ax.add_patch(FancyBboxPatch((0.3,y-H+0.15),12.4,H,boxstyle='round,pad=0.03,rounding_size=0.05',
@@ -130,8 +135,8 @@ def detail(spec, out_prefix):
         # row 1: input files (left half) | output files (right half)
         ax.text(0.5,y-0.16,'in:',ha='left',va='top',fontsize=8,color=T['dark'],fontweight='bold')
         ax.text(0.95,y-0.16,'\n'.join(s.get('files_in',[]) or ['—']),ha='left',va='top',fontsize=7.2,color=T['grey'],family='monospace')
-        ax.text(6.7,y-0.16,'out:',ha='left',va='top',fontsize=8,color=T['dark'],fontweight='bold')
-        ax.text(7.2,y-0.16,'\n'.join(s.get('files_out',[]) or ['—']),ha='left',va='top',fontsize=7.2,color=T['out'],family='monospace')
+        ax.text(6.4,y-0.16,'out:',ha='left',va='top',fontsize=8,color=T['dark'],fontweight='bold')
+        ax.text(6.9,y-0.16,'\n'.join(s.get('files_out',[]) or ['—']),ha='left',va='top',fontsize=7.2,color=T['out'],family='monospace')
         # row 2: key decisions / params (full width, below)
         if s.get('params'):
             ax.text(0.5,y-H+0.62,'key:',ha='left',va='top',fontsize=8,color=T['dark'],fontweight='bold')

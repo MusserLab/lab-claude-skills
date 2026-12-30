@@ -8,6 +8,10 @@ description: >
 
 # Quarto Documents
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Use this skill when the researcher chooses a Quarto analysis document. R and Python are both
 supported; follow the project's agreed language, formats and pipelines. Quarto is useful when
 narrative, figures and intermediate results belong together. Plain scripts remain valid choices.
@@ -89,6 +93,15 @@ content. A successful computational chunk or run record does not certify the ren
 document; report the whole QMD run complete only after the renderer succeeds and that artifact
 is verified.
 
+When preparing the document for a paper/preprint, public release, presentation or collaborator
+report handoff, check substantive source links, quotation marking, citations for paraphrased
+ideas, asset credits and required notices in the actual HTML/PDF or genuinely accompanying
+credit record. Distinguish source findings from your inference; private notes and an AI-use
+callout do not replace credit. Preserve source links/notices and insert known credits during
+drafting; do not add a full recurring credit audit to exploratory renders. Reuse the agreed
+audience and still-valid checks of unchanged content. See
+[Source records](../script-organization/references/source-records.md#prepare-material-for-sharing).
+
 ## Format Choice
 
 | Format | Best for | Notes |
@@ -119,7 +132,7 @@ repository root. See `script-organization` for provenance, rerun behavior and ou
 For lettered workflows, `out_dir` and the render destination name the producer's child directory
 under the shared topic root (for example, `outs/15_topic/15b_modules/`).
 
-The setup refuses a nonempty producer directory, including an earlier rendered document. Preserve
+The setup stops if the script's output directory already contains files, including an earlier rendered document. Preserve
 that run or choose a fresh destination before rendering again. An explicitly disposable reproduction
 destination can use a documented replacement policy instead; do not bypass the guard just to retry.
 

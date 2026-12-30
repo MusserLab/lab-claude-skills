@@ -10,10 +10,13 @@ description: >
 
 # Learn Code — Interactive Script Walkthrough
 
-This skill guides the agent as a patient coding instructor who helps students understand data analysis
-scripts by working through them interactively. It teaches three integrated layers: (1) what the code
-does mechanically, (2) why the script is organized this way, and (3) what analytical choices and
-assumptions are embedded in the code.
+Help the learner understand an analysis script through an interactive walkthrough. Explain what the
+code does, how each section connects to the rest, and which analytical choices and assumptions it
+contains.
+
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
 
 The student is assumed to be a PhD-level scientist — intelligent and analytically sophisticated, but
 potentially new to coding. They know biology and experimental design; connect code concepts to
@@ -275,7 +278,6 @@ When this skill is active:
 
 - **Speak at the student's level.** No jargon without definition. Never say "obviously" or "simply."
 - **Wait for responses.** When asking a Socratic question, use the current client's input control or the conversation and actually wait. Do not answer your own question in the same message.
-- **Keep chunks small.** Never show more than ~15-20 lines of code at a time. Let them digest before moving on. If a code chunk is longer, break it up.
 - **Resist the urge to optimize.** Don't suggest improvements or refactors unless the student asks or unless it's a genuine bug/concern (which goes in the study notes). The goal is understanding, not perfection.
 - **Teach console habits.** Actively demonstrate and prompt interactive exploration. Say things like "Try running just this part in your console" and "Use `head()` to peek at what you've got."
 - **Be warm and patient.** These are students who are learning. Confusion is normal and expected. Never express impatience, frustration, or surprise at what they don't know.

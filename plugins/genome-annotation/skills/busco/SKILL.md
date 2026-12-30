@@ -5,6 +5,10 @@ description: Run BUSCO completeness assessment on genomes, transcriptomes, or pr
 
 # BUSCO Completeness Assessment
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Run BUSCO on a genome assembly, transcriptome, or predicted proteome to score
 against a lineage's single-copy ortholog set (`*_odb10`). Reports the standard
 five-letter summary: **C** (Complete), **S** (Single-copy), **D** (Duplicated),
@@ -118,8 +122,8 @@ lineages you want.
 
 ### Phase 2 — Run (SLURM array, the default)
 
-The array job reads a sample sheet (`batch/<area>/busco_samples.tsv`) and
-fans out one task per `(input × lineage)` combination.
+The batch job reads `batch/<area>/busco_samples.tsv` and runs one task for each
+input–lineage combination listed in the sheet.
 
 ```bash
 EXPECTED_COMMIT=$(git rev-parse HEAD)

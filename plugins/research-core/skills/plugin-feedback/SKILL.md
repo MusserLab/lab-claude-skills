@@ -5,13 +5,17 @@ description: Draft and, after review, submit research-plugin bugs, compatibility
 
 # Report a research-plugin problem
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Use the existing conversation to draft a small useful report. One distinct failure or suggestion
 per report. Preserve any already selected destination; do not redirect an existing private report.
 
 1. Identify the affected package and version, client/version, interface, operating system,
    execution host and installation scope. Record the concrete action, observed result, expected
    result and a minimal reproduction. Unknown fields remain unknown; ask only for essential gaps.
-2. Choose visibility before drafting. Public package defects with a fully shareable reproduction
+2. Decide whether the report can be public or must stay private before drafting. Public package defects with a fully shareable reproduction
    go to https://github.com/MusserLab/lab-claude-skills/issues. Private package content, unpublished
    science, private identities, lab-only paths or uncertain eligibility stay private. Use the
    private distribution's documented issue tracker only when it exists and access is verified.

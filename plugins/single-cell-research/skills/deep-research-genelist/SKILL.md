@@ -9,13 +9,17 @@ description: >
 
 # Deep Research Gene List Prompt Generator
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Prepare dataset-specific markers through the project's established calculation, then generate a
 customized deep research prompt for cell type annotation. A suitable existing marker table can
 be reused; the user does not need to supply an externally prepared or separately approved list.
 The prompt is designed for a deep research tool such as Claude or ChatGPT. Literature-based
 annotations are hypotheses to review against the dataset, not validated cell identities.
 
-The generated reports include a machine-readable YAML header that can be parsed to compile annotations across many gene lists.
+The prompt asks the research tool to start its report with a YAML header, so the paired report processor can combine annotations across gene lists.
 
 ---
 

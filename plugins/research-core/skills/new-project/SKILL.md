@@ -9,6 +9,10 @@ description: >
 
 # Create a Project Around Its Actual Work
 
+For questions about what this skill does or how to use it, consult
+[references/help.md](references/help.md) and answer the relevant question. Explaining the skill does
+not start its workflow. For a request to perform the task, follow the procedure below.
+
 Agree the purpose and operating boundary before creating files. A project scaffold should make the
 first real task easier; it should not predict every future directory, dependency, or governance need.
 
@@ -126,7 +130,18 @@ promises. Native root instructions should provide or point directly to:
 - the work-coordination declaration and authority links;
 - a concise Project Document Registry pointing to scientific/data/architecture/reference records.
 
-The registry is a discovery index, not a duplicate task tracker, script catalog, or result database.
+When external material first enters, register the existing input, bibliography and source/asset
+records that hold its origin and required credit. If no appropriate source/asset record exists,
+create a small root `SOURCES.md` for the actual material; do not scaffold an empty provenance file.
+Track these small records and required notices with their associated changes and check that
+ignore rules do not exclude them. Both native `CLAUDE.md` and `AGENTS.md` entry points, when used,
+must lead to the same authoritative records through their registry or README links; do not create
+an unused client file or duplicate the facts. Use
+[Source records](../script-organization/references/source-records.md) for storage choices;
+existing specialized manifests retain their authority.
+
+Use the registry to locate the authoritative records, without duplicating their task status,
+script inventories or results.
 Do not copy the live global skill catalog into project instructions. Keep client-native entry points
 small and explicit; do not copy skill implementations or machine-local client configuration into the project.
 
